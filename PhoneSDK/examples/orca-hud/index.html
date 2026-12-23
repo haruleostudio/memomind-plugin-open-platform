@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' https: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Orca HUD</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="plugin.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Orca HUD</h1>
+      <p id="status" class="status" role="status">호스트에 연결 중...</p>
+    </header>
+
+    <details id="settings">
+      <summary>브리지 설정</summary>
+      <label>브리지 URL
+        <input id="bridge-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-bridge.example.com:8780">
+      </label>
+      <label>토큰
+        <input id="bridge-token" type="password" autocomplete="off">
+      </label>
+      <label class="toggle"><input id="hud-text-mode" type="checkbox"> HUD 경량 모드 (updateText)</label>
+      <label class="toggle"><input id="fast-mode" type="checkbox"> ⚡ 초고속 모드 (로컬 Qwen4)</label>
+      <button id="save-settings" type="button">저장</button>
+    </details>
+
+    <section id="chat-panel" aria-label="대화">
+      <div id="chat-log" aria-live="polite"></div>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="질문을 입력하세요" autocomplete="off" disabled>
+        <button id="send" type="submit" disabled>전송</button>
+      </form>
+    </section>
+
+    <section id="controls" aria-label="조작">
+      <button id="record" type="button" disabled>🎤 음성 질문</button>
+      <span id="record-status" role="status"></span>
+      <label class="toggle"><input id="tts-toggle" type="checkbox"> TTS 음성</label>
+      <label class="toggle"><input id="tts-autoturn" type="checkbox" checked> TTS 자동 넘김</label>
+      <button id="replay-tts" type="button" hidden>다시 재생</button>
+      <button id="reset-session" type="button" disabled>세션 리셋</button>
+    </section>
+
+    <section id="quick-actions" aria-label="퀵 액션">
+      <button id="quick-briefing" type="button">📋 오늘 브리핑</button>
+      <button id="quick-memo" type="button">📝 빠른 메모 저장</button>
+      <button id="hud-clear" type="button">🧹 HUD 지우기</button>
+    </section>
+
+    <section id="hud-panel" aria-label="안경 HUD">
+      <h2>안경 HUD 미리보기</h2>
+      <canvas id="hud-canvas" width="600" height="350"></canvas>
+      <div id="hud-nav">
+        <button id="prev-page" type="button" disabled>◀ 이전</button>
+        <output id="hud-page-label">1/1</output>
+        <button id="next-page" type="button" disabled>다음 ▶</button>
+      </div>
+      <p class="hint">안경 메인 버튼 = 다음 페이지 · 머리 동작 좌/우 = 이전/다음</p>
+    </section>
+
+    <audio id="tts-audio" preload="none"></audio>
+  </main>
+</body>
+</html>

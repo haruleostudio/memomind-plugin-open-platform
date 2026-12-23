@@ -1,0 +1,55 @@
+{
+  "id": "com.memomind.demo.orca-hud",
+  "name": "Orca HUD",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "bridgeVersion": "2.0",
+  "schemaVersion": 2,
+  "permissionPolicyVersion": 1,
+  "permissions": [
+    {
+      "name": "storage",
+      "required": true,
+      "reason": "브리지 설정, 토큰, 세션, 대화 히스토리를 기기에 저장합니다"
+    },
+    {
+      "name": "network",
+      "required": true,
+      "reason": "브리지 서버에서 Orca 응답, 음성 인식, TTS 오디오를 가져옵니다"
+    },
+    {
+      "name": "display",
+      "required": true,
+      "reason": "안경 HUD에 Q&A 카드를 렌더링합니다"
+    },
+    {
+      "name": "audio.capture",
+      "required": false,
+      "reason": "안경 마이크 음성 질문 녹음 (시뮬레이터·거부 시 텍스트/HUD 기능 유지)"
+    },
+    {
+      "name": "audio.playback",
+      "required": false,
+      "reason": "TTS 음성 응답을 폰에서 재생합니다"
+    },
+    {
+      "name": "device.info",
+      "required": false
+    },
+    {
+      "name": "device.events",
+      "required": false,
+      "scope": {
+        "types": ["button", "imuGesture", "connection"]
+      }
+    }
+  ],
+  "deviceRequirements": {
+    "preferredPluginId": "com.gm.example.web-bridge",
+    "protocols": [
+      { "id": "gm.scene", "minVersion": "1.0" },
+      { "id": "gm.scene-lz4", "minVersion": "1.0" },
+      { "id": "gm.device-events", "minVersion": "1.0" }
+    ]
+  }
+}
